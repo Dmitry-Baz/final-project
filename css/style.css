@@ -622,8 +622,10 @@ a {
     font-size: 12px;
     font-weight: 700;
     color: #b59f5b;
-    vertical-align: super;
+    vertical-align: super; /* базовая надстрочность */
     margin-left: 4px;
+    transform: translateY(-30%); /* дополнительное смещение вверх */
+    display: inline-block; /* transform требует inline-block или block */
 }
 
 .super:last-child {
@@ -1096,9 +1098,20 @@ textarea:focus {
     }
 
     .article-photo {
-        width: 100%;
-        margin-bottom: 16px;
-    }
+    width: 100%;
+    margin-bottom: 16px;
+    display: flex;          /* Убедимся, что это flex-контейнер */
+    justify-content: center; /* Центрируем изображение по горизонтали */
+    align-items: center;    /* Центрируем по вертикали (если нужно) */
+    overflow: hidden;       /* Если изображение выходит за границы */
+    min-height: 100px;      /* Минимальная высота (настройте под ваш дизайн) */
+}
+
+.article-photo img {
+    max-width: 100%;        /* Ограничиваем ширину изображения */
+    height: auto;           /* Сохраняем пропорции */
+    object-fit: contain;    /* Изображение вписывается без обрезки */
+}
 
     .article-box {
         margin-left: 0;
