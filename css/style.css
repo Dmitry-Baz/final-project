@@ -295,6 +295,12 @@ a {
     margin-bottom: 62px;
 }
 
+.article-photo {
+    min-width: 100px;
+    min-height: 100px;
+    object-fit: cover; /* чтобы изображение заполняло область */
+}
+
 .article:last-child {
     margin-bottom: 0;
 }
